@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Mimi Crunch — design tokens
+   Warm pastel pink + toasted oat. Re-skin the whole site by editing
+   the hex values below to match the real logo.
+------------------------------------------------------------------- */
+
+@theme {
+  /* Brand palette */
+  --color-cream: #fff8f4;        /* page background, warm pink-cream */
+  --color-blush: #fde6e6;        /* soft pink wash */
+  --color-petal: #f9d4d6;        /* light rose */
+  --color-rose: #f4b9be;         /* rose */
+  --color-berry: #d2727f;        /* primary accent / deep rose */
+  --color-berry-deep: #b5586a;   /* hover / strong accent */
+  --color-oat: #e7c9a0;          /* light caramel */
+  --color-toast: #d9a86c;        /* toasted oat */
+  --color-cocoa: #5a3e36;        /* primary text, warm brown */
+  --color-cocoa-soft: #8a6a5e;   /* muted text */
+  --color-whatsapp: #25d366;     /* WhatsApp brand green */
+  --color-whatsapp-deep: #128c7e;
+
+  /* Fonts (bound to next/font CSS variables in layout) */
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+
+  /* Radius scale — generous, boutique-soft */
+  --radius-card: 1.75rem;
+
+  /* Custom animations */
+  --animate-float-slow: float-slow 7s ease-in-out infinite;
+  --animate-float-slower: float-slow 11s ease-in-out infinite;
+  --animate-twinkle: twinkle 4s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(3deg); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.6; }
+  70% { transform: scale(1.55); opacity: 0; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-cocoa);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-rose);
+    color: var(--color-cocoa);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 3px solid var(--color-berry);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Scroll-reveal helper (paired with Reveal.tsx)
+------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Soft scalloped divider used between sections */
+.scallop {
+  display: block;
+  width: 100%;
+  height: 26px;
+  line-height: 0;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
