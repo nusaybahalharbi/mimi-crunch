@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/lib/site";
+
+const SITE_URL = "https://mimicrunch.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: siteConfig.url,
+      url: SITE_URL,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,

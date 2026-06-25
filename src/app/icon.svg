@@ -1,0 +1,20 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mimi Crunch">
+  <rect width="64" height="64" rx="14" fill="#fff8f4"/>
+  <g>
+    <path d="M14 13 c0.8 2.1 1.4 2.7 3.5 3.5 c-2.1 0.8-2.7 1.4-3.5 3.5 c-0.8-2.1-1.4-2.7-3.5-3.5 c2.1-0.8 2.7-1.4 3.5-3.5Z" fill="#d9a86c" opacity="0.85"/>
+    <path d="M52 20 c0.6 1.6 1.1 2.1 2.7 2.7 c-1.6 0.6-2.1 1.1-2.7 2.7 c-0.6-1.6-1.1-2.1-2.7-2.7 c1.6-0.6 2.1-1.1 2.7-2.7Z" fill="#d9a86c" opacity="0.7"/>
+  </g>
+  <path d="M46 17 C50 13 55 13 57 14 C56 19 53 23 48 23 C46 21 45 19 46 17Z" fill="#9cc18a" opacity="0.9"/>
+  <path d="M48 22 C50 19 53 16 56 15" stroke="#7da86c" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+  <path d="M9 31 h46 a23 23 0 0 1 -23 23 a23 23 0 0 1 -23 -23 Z" fill="#f4b9be"/>
+  <ellipse cx="32" cy="55.5" rx="11" ry="2.6" fill="#f9d4d6"/>
+  <path d="M9 31 h46 a23 23 0 0 1 -0.6 4 H9.6 A23 23 0 0 1 9 31Z" fill="#d2727f" opacity="0.45"/>
+  <circle cx="18" cy="29" r="4.2" fill="#d9a86c"/>
+  <circle cx="25" cy="26" r="5" fill="#e7c9a0"/>
+  <circle cx="32" cy="28" r="4" fill="#d9a86c"/>
+  <circle cx="39" cy="26" r="5" fill="#e7c9a0"/>
+  <circle cx="46" cy="29" r="4.2" fill="#d9a86c"/>
+  <circle cx="29" cy="30.5" r="3.2" fill="#e7c9a0"/>
+  <circle cx="36" cy="30.5" r="3.2" fill="#e7c9a0"/>
+  <circle cx="32" cy="23" r="2.6" fill="#d2727f"/>
+</svg>

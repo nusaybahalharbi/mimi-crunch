@@ -1,8 +1,9 @@
 import { Header } from "@/components/site/Header";
 import { Hero } from "@/components/site/Hero";
 import { About } from "@/components/site/About";
+import { Granola } from "@/components/site/Granola";
 import { WhyMimi } from "@/components/site/WhyMimi";
-import { OrderCTA } from "@/components/site/OrderCTA";
+import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
 import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 
@@ -13,8 +14,9 @@ export default function Home() {
       <main>
         <Hero />
         <About />
+        <Granola />
         <WhyMimi />
-        <OrderCTA />
+        <Contact />
       </main>
       <Footer />
       <FloatingWhatsApp />

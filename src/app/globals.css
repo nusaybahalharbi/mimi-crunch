@@ -2,30 +2,35 @@
 
 /* ------------------------------------------------------------------
    Mimi Crunch — design tokens
-   Warm pastel pink + toasted oat. Re-skin the whole site by editing
-   the hex values below to match the real logo.
+   Palette extracted from the brand brief: blush pink, warm cream,
+   chocolate brown, light beige, white. Re-skin the whole site by
+   editing the hex values below to match the official logo exactly.
 ------------------------------------------------------------------- */
 
 @theme {
   /* Brand palette */
-  --color-cream: #fff8f4;        /* page background, warm pink-cream */
-  --color-blush: #fde6e6;        /* soft pink wash */
-  --color-petal: #f9d4d6;        /* light rose */
-  --color-rose: #f4b9be;         /* rose */
-  --color-berry: #d2727f;        /* primary accent / deep rose */
-  --color-berry-deep: #b5586a;   /* hover / strong accent */
-  --color-oat: #e7c9a0;          /* light caramel */
-  --color-toast: #d9a86c;        /* toasted oat */
-  --color-cocoa: #5a3e36;        /* primary text, warm brown */
-  --color-cocoa-soft: #8a6a5e;   /* muted text */
+  --color-cream: #fdf6ee;        /* warm cream — page background */
+  --color-beige: #f2e6d6;        /* very light beige */
+  --color-blush: #fbe4e4;        /* soft blush pink wash */
+  --color-petal: #f7d2d4;        /* light rose */
+  --color-rose: #f0b7bc;         /* rose */
+  --color-berry: #cf7c86;        /* primary accent / deep rose */
+  --color-berry-deep: #b15f6b;   /* hover / strong accent */
+  --color-oat: #e7c9a0;          /* light caramel (granola) */
+  --color-toast: #d9a86c;        /* toasted oat (granola) */
+  --color-cocoa: #5b3a29;        /* chocolate brown — primary text */
+  --color-cocoa-soft: #8a6552;   /* muted brown */
+  --color-cocoa-deep: #3c2418;   /* darkest chocolate */
   --color-whatsapp: #25d366;     /* WhatsApp brand green */
   --color-whatsapp-deep: #128c7e;
 
   /* Fonts (bound to next/font CSS variables in layout) */
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-body: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-display-ar: var(--font-amiri), "Times New Roman", serif;
+  --font-body-ar: var(--font-tajawal), ui-sans-serif, system-ui, sans-serif;
 
-  /* Radius scale — generous, boutique-soft */
+  /* Radius scale */
   --radius-card: 1.75rem;
 
   /* Custom animations */
@@ -39,34 +44,39 @@
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-14px) rotate(3deg); }
 }
-
 @keyframes twinkle {
   0%, 100% { opacity: 0.25; transform: scale(0.85); }
   50% { opacity: 1; transform: scale(1.1); }
 }
-
 @keyframes pulse-ring {
   0% { transform: scale(0.95); opacity: 0.6; }
   70% { transform: scale(1.55); opacity: 0; }
   100% { transform: scale(1.55); opacity: 0; }
 }
-
 @keyframes rise {
   from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: translateY(0); }
+}
+@keyframes splash-out {
+  0%, 55% { opacity: 1; visibility: visible; }
+  100% { opacity: 0; visibility: hidden; }
+}
+@keyframes splash-pop {
+  0% { opacity: 0; transform: scale(0.8); }
+  45% { opacity: 1; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1); }
 }
 
 /* ------------------------------------------------------------------
    Base
 ------------------------------------------------------------------- */
 @layer base {
-  :root {
-    color-scheme: light;
-  }
+  :root { color-scheme: light; }
 
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
   }
 
   body {
@@ -75,11 +85,7 @@
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-  }
-
-  ::selection {
-    background-color: var(--color-rose);
-    color: var(--color-cocoa);
+    overflow-x: hidden;
   }
 
   h1, h2, h3, h4 {
@@ -88,7 +94,23 @@
     letter-spacing: -0.01em;
   }
 
-  /* Visible keyboard focus everywhere */
+  /* Arabic typography: swap to Arabic faces + comfortable RTL rhythm */
+  html[dir="rtl"] body {
+    font-family: var(--font-body-ar);
+    letter-spacing: 0;
+  }
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3,
+  html[dir="rtl"] h4 {
+    font-family: var(--font-display-ar);
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+  html[dir="rtl"] p { line-height: 1.95; }
+
+  ::selection { background-color: var(--color-rose); color: var(--color-cocoa); }
+
   :focus-visible {
     outline: 3px solid var(--color-berry);
     outline-offset: 3px;
@@ -97,8 +119,17 @@
 }
 
 /* ------------------------------------------------------------------
-   Scroll-reveal helper (paired with Reveal.tsx)
+   Utilities
 ------------------------------------------------------------------- */
+@layer utilities {
+  /* iPhone notch + home-indicator safe areas */
+  .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .top-safe { top: calc(env(safe-area-inset-top, 0px)); }
+  .bottom-safe { bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem); }
+}
+
+/* Scroll-reveal helper (paired with Reveal.tsx) */
 .reveal {
   opacity: 0;
   transform: translateY(28px);
@@ -107,31 +138,18 @@
     transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
 
 /* Soft scalloped divider used between sections */
-.scallop {
-  display: block;
-  width: 100%;
-  height: 26px;
-  line-height: 0;
-}
+.scallop { display: block; width: 100%; height: 26px; line-height: 0; }
 
-/* Respect reduced motion */
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
+  .reveal { opacity: 1; transform: none; }
 }
